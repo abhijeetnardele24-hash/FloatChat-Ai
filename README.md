@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FloatChat Ultimate
 
-## Getting Started
+AI-powered ocean data platform for ARGO research workflows with multi-provider chat, filtering, export, and study tooling.
 
-First, run the development server:
+## Project Status (2026-02-10)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### Phase Completion for Current Scope
+- Phase A: Completed
+  - Parameterized query paths in backend API routes.
+  - Versioned ARGO filter routes and secure query handling.
+- Phase B: Completed
+  - ARGO ingestion and filter-driven explorer workflow.
+- Phase C: Completed
+  - Optional OpenAI provider path plus Ollama/Gemini routing.
+  - RAG retriever with Qdrant vector mode and lexical fallback.
+  - Source citations in conceptual chat responses.
+- Phase D and D+: Completed
+  - Export APIs and tools page (calculator, glossary, quick stats).
+  - JWT auth, workspaces, notes, saved queries, compare mode, timeline playback.
+  - Polished UI across main pages with shared design language and motion.
+- Phase E (current implementation scope): Completed
+  - Optional BGC-Argo ingestion/API path.
+  - CI and integration tests.
+  - Production deployment and runbook documentation.
+
+## Quick Start
+
+### Prerequisites
+- Docker Desktop
+- Node.js 20+ and pnpm
+- Python 3.11+ (for backend tests/scripts)
+
+### Start Stack
+
+```powershell
+.\start.ps1
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+or
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+chmod +x start.sh
+./start.sh
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Access Points
+- Frontend: `http://localhost:3000`
+- Backend: `http://localhost:8000`
+- API Docs: `http://localhost:8000/docs`
 
-## Learn More
+## Core Features
 
-To learn more about Next.js, take a look at the following resources:
+- ARGO filtering APIs (`/api/v1/argo/*`) with bbox/date/depth/QC filters.
+- Multi-provider chat (`ollama`, optional `openai`, optional `gemini`) via `/api/chat`.
+- RAG support with source snippets for conceptual queries.
+- Export endpoints for CSV/NetCDF/JSON snapshots.
+- Study workflow APIs:
+  - Auth (`/api/v1/auth/*`)
+  - Workspaces, notes, saved queries, compare runs, timeline runs (`/api/v1/study/*`)
+- Optional BGC-Argo dataset API (`/api/v1/bgc/*`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Validation Commands
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+From project root:
 
-## Deploy on Vercel
+```bash
+pnpm exec tsc --noEmit
+pnpm exec eslint app lib components --max-warnings 0
+pytest -q backend/tests
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## CI
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Workflow: `.github/workflows/ci.yml`
+- Jobs:
+  - Frontend typecheck and lint
+  - Backend integration tests
+
+## Key Docs
+
+- Backend guide: `backend/README.md`
+- Production runbook: `docs/runbooks/production-deployment.md`
+- RAG ingestion runbook: `docs/runbooks/rag-ingestion.md`
+- Validation/CI runbook: `docs/runbooks/validation-and-ci.md`
+
+## Zero-Cost Mode
+
+The platform runs fully in free/open mode with:
+- Ollama as default LLM
+- PostgreSQL + Redis + Qdrant (self-hosted/open-source)
+- Optional OpenAI/Gemini only when user-provided keys are configured
