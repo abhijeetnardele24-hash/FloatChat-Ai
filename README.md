@@ -21,18 +21,18 @@ FloatChat AI follows a decoupled microservices-oriented architecture, strictly s
 
 ```mermaid
 graph TD
-    subgraph Client Tier
+    subgraph ClientTier [Client Tier]
         UI[Next.js React Frontend]
         Viz[Chart.js / Recharts Engine]
         Map[Spatial Mapping Client]
     end
 
-    subgraph API Gateway & Authentication
+    subgraph APIGateway [API Gateway and Authentication]
         Auth[JWT Auth Layer]
         Router[FastAPI Routing Controller]
     end
 
-    subgraph AI Orchestration Layer
+    subgraph AIOrchestration [AI Orchestration Layer]
         RAG[Qdrant Vector DB / RAG]
         Router_LLM[LLM Routing Engine]
         Ollama[Ollama Local Engine]
@@ -40,14 +40,14 @@ graph TD
         OpenAI[OpenAI API]
     end
 
-    subgraph Data Processing Pipeline
+    subgraph DataPipeline [Data Processing Pipeline]
         Redis[Redis Cache]
         SQL[PostgreSQL Database]
         Xarray[Xarray / NetCDF4 Engine]
         GSW[GSW Oceanographic Tools]
     end
 
-    UI <-->|REST / WebSockets| Router
+    UI <--> Router
     Viz <--> Router
     Map <--> Router
 
@@ -64,10 +64,10 @@ graph TD
     
     Xarray <--> GSW
 
-    style Client Tier fill:#f8f9fa,stroke:#ced4da
-    style API Gateway & Authentication fill:#e9ecef,stroke:#ced4da
-    style AI Orchestration Layer fill:#e3f2fd,stroke:#90caf9
-    style Data Processing Pipeline fill:#f1f8e9,stroke:#aed581
+    style ClientTier fill:#f8f9fa,stroke:#ced4da
+    style APIGateway fill:#e9ecef,stroke:#ced4da
+    style AIOrchestration fill:#e3f2fd,stroke:#90caf9
+    style DataPipeline fill:#f1f8e9,stroke:#aed581
 ```
 
 ### 2.2 RAG and LLM Execution Flow
@@ -84,12 +84,12 @@ sequenceDiagram
     
     User->>NextJS: Submits Natural Language Query
     NextJS->>FastAPI: POST /api/chat/inference
-    FastAPI->>Qdrant: Compute Query Embeddings & Retrieve Context
+    FastAPI->>Qdrant: Compute Query Embeddings and Retrieve Context
     Qdrant-->>FastAPI: Return Top-K Semantic Documents
     FastAPI->>FastAPI: Assemble Augmented Prompt Pipeline
     FastAPI->>LLM: Stream Execution Request
     LLM-->>FastAPI: Yield Token Streams
-    FastAPI-->>NextJS: SSE (Server-Sent Events) Stream
+    FastAPI-->>NextJS: SSE Server-Sent Events Stream
     NextJS-->>User: Render Interactive Response
 ```
 
